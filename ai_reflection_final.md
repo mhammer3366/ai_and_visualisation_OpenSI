@@ -55,4 +55,12 @@ Our Q2 and Q3 for Phase II took one afternoon and evening (26 Nov), including a 
 
 ## Q1 and Q4 (Florian)
 
-(to be added)
+Full log: rows #15 to #23 in `ai-interactions/phase2_ai_log.md`.
+
+I used Claude Code directly in our repo. It proposed questions (I picked four), wrote the code and the notebook and drafted the findings. I went through the code and checked every finding against the plots.
+
+The most useful part was that the AI tried ideas on our cached data before building anything. That's how we ended up comparing the normal prediction with classifiers that don't use the prompts at all. With that, Georgia turned out not to be a special case (most attractors mostly disappear without the prompts), and pair A's open point about built-up images got an answer.
+
+Not everything worked. Two of the AI's own ideas failed the first test (#18, #19), and the first plots had bugs, like wrong counts on a shared axis or titles that claimed too much (#22). The AI found these itself, but only because it looked at the rendered figures. In the code everything looked fine.
+
+Compared to my Phase I part (human-only, same questions), it took about the same time, one day. The difference is that this time there were controls from the start: within-country comparisons, baselines, intervals per sequence. Pair A got the same main results with kNN and Grad-CAM. I used classifiers without text and the text side instead, and didn't look at Grad-CAM at all.

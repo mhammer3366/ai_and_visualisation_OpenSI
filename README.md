@@ -292,7 +292,8 @@ All pair B runs use the paper's prompt (`A Street View photo in {country}.`), th
 
 | ID | Phase II question | Technique |
 | --- | --- | --- |
-| Q1 | (to be added) | |
+| Q1.1 | Does the image space contain a world map, and do the confusions follow it? | Country average photos (image embeddings): 5 most similar countries vs. random, distance vs. similarity, interactive similarity map |
+| Q1.2 | Why do attractors attract: image side or text side? | Photo-average classifier (no text) vs. zero-shot on the same images, own-prompt rank (text embeddings) |
 | Q2.1 | Where in the US do images "look like Georgia", and does the image encoder know US states? | Cached logits on a map (every US image), state prompts |
 | Q2.2 | Image side vs. text side: do Georgia photos look like the Caucasus while the word "Georgia" looks like the US? | Image embeddings (country centroids) + text embeddings |
 | Q2.3 | Which words free "Georgia" from the US state? | Prompt variants rescored on cached image embeddings |
@@ -300,7 +301,15 @@ All pair B runs use the paper's prompt (`A Street View photo in {country}.`), th
 | Q3.2 | Same image, two explanations: where do the two techniques agree and disagree? | Grad-CAM + masking examples |
 | Q3.3 | Heat budget: where does the attention go in confident errors vs. confident correct images? | Grad-CAM + segments |
 | Q3.4 | Which scenes help or hurt inside a country? | Concept probing with the text encoder (AI-suggested concepts), within-country comparison |
-| Q4 | (to be added) | |
+| Q4.1 | Why are built-up images easier: is the country information in the image or does it come from the prompts? | Linear probe and photo-average classifier vs. zero-shot (within country), prompt variants, prompt score change |
+| Q4.2 | Borders as a natural experiment: does the model use environment or country-specific cues? | Side accuracy vs. distance to the border for probe / zero-shot / climate + land cover baseline, interactive US / Canada map |
 
 Grad-CAM (pair B): last vision layer (`layer_norm1`), float32, target = true country, heat per element from the
 cached Mask2Former segments and EasyOCR text masks. Results in `results/pair_b/phase2/`.
+
+Q1 and Q4 (pair B, `phase2_AI_florian.ipynb`, helpers in `pair_b/geography_phase2.py`) only use the cached image
+embeddings and logits of the main run plus the text encoder, no GPU run over the images. Classifiers without text:
+photo-average classifier (closest country average photo, the own country's average leaves out the image's own
+1° x 1° cell) and a linear probe (class-balanced logistic regression, trained on one half of the 1° cells and applied
+to the other, then the other way round). Countries need at least 30 images. The probe scores are cached in
+`results/pair_b/phase2/q4_probe_logits.npz` (about 140 MB; recomputed in about 2 minutes on CPU if missing).
