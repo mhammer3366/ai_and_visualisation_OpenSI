@@ -239,11 +239,14 @@ sources. This is recorded in `ai-interactions/phase1_ai_log.md` (row #38).
 
 | ID | Phase II question | Technique |
 | --- | --- | --- |
-| Q1 | (to be added) | |
+| Q1.1 | How is geographical information organized in StreetCLIP's embedding space? | Country image and text embeddings, PCA, cosine distances, geographical distance and confusion rate correlations |
+| Q1.2 | Why do certain countries disproportionately attract incorrect predictions? | Embedding density, image-image and image-text distances, prompt variants rescored on cached image embeddings |
 | Q2.1 | Where do confident errors lie in the embedding space? | kNN, PCA (US and Canada) |
 | Q2.2 | Training coverage: are list countries better separated after fine-tuning (CLIP vs. StreetCLIP)? | kNN on both models |
 | Q2.3 | Where does the model look in confident US -> Canada errors? | Grad-CAM + Mask2Former segments |
-| Q3 | (to be added) | |
+| Q3.1 | Does the model focus on the visual features identified in Phase I? | Grad-CAM + cached Mask2Former and EasyOCR masks, heat share vs. area share, comparison with Phase I masking |
+| Q3.2 | Does the importance of visual features differ between countries? | Country and regional importance profiles, extra heat and heat density |
+| Q3.3 | Does the model rely on different visual features when making incorrect predictions? | Within-country comparison by true-country rank, cosine similarity to regional profiles, distinctive feature comparison at similar image areas |
 | Q4.1 | Are built-up images more typical for their country? | kNN, world maps |
 | Q4.2 | Do climate and land cover move the embeddings? | kNN, within-country difference |
 | Q4.3 | Where does the model look in built-up vs. rural images? | Grad-CAM + Mask2Former + EasyOCR text |
