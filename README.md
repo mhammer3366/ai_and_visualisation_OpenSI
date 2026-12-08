@@ -13,6 +13,8 @@ Everything new for Phase II is in the section [Phase II](#phase-ii) at the end.
 
 ## Link to Phase 1 Presentation can be found [here](https://drive.google.com/file/d/1ZOneTfTiHEHJhox5lmwiccnPlwCOUIjy/view?usp=sharing).
 
+## Link to the final presentation (Phase I and II) can be found [here](https://drive.google.com/drive/folders/1oA_An61emsBvxbZdyE6527uvT0vAfj0h?usp=sharing).
+
 ## Phase I questions
 
 **Main question:** What makes StreetCLIP succeed or fail at guessing the country, and which visual clues does it rely on?
